@@ -1,0 +1,14 @@
+diff --git a/crates/metal2vulkan-runtime/src/render/deferral.rs b/crates/metal2vulkan-runtime/src/render/deferral.rs
+--- a/crates/metal2vulkan-runtime/src/render/deferral.rs
++++ b/crates/metal2vulkan-runtime/src/render/deferral.rs
+@@ -475,6 +475,10 @@
+         // The command buffer, once the slot's locks are free: a commit that waits for the end
+         // runs, and its drop may give the slot back.
+         drop(guard);
++        // Where this is not the encoder's own thread (`DeferredEncoders::lower_all`, from another's
++        // `Device::work_counts`, detach or rebind), that one may wait for room (`wait_for_room`): it
++        // has it, and the lowering thread, which finds nothing handed, signals nothing more.
++        self.handed_back.notify_all();
+         if let Some(command_buffer) = ended {
+             command_buffer.end_lowered(false);
+         }

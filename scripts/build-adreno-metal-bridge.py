@@ -188,7 +188,11 @@ PATCHES = [ROOT / 'drivers/AdrenoMetal/bridge/patches' / name for name in [
     # Diagnostics: METAL2VULKAN_BACKING_COVER=0 turns 0029 off for an A/B of the frames; METAL2VULKAN_POOL_REPORT=1 keeps each
     # pool's blocks (size, used, free ranges, longest) at the idle trim, m2v_pool_report.
     # On 555b13d5 the report names upstream's six pool kinds (B I X D F P) and lists blocks made ahead ("ahead").
-    '0031-backing-cover-switch-and-pool-report.patch']]
+    '0031-backing-cover-switch-and-pool-report.patch',
+    # Reading the device's counters (MTLDevice.currentAllocatedSize, the plugin's own periodic report), a detach and a rebind of host
+    # pages lower every open encoder's calls on the thread that asks. An encoder's thread that waited for room at the time (16
+    # batches handed) was not told that it had it, and waited for good: GFXBench hung while loading, 3 of 8 times.
+    '0043-a-drain-wakes-the-encoder-that-waits-for-room.patch']]
 
 
 def git_tree(*steps):
