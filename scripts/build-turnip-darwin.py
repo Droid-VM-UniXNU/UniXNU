@@ -60,6 +60,10 @@ if args.target in ('ios', 'ios27', 'macos27'):
         ''.join('%s = %r\n' % (k, flags) for k in ('c_args', 'cpp_args', 'objc_args', 'c_link_args', 'cpp_link_args',
                                                     'objc_link_args')))
     setup += ['--cross-file', cross]
+    # A build directory made for another SDK (an Xcode update renames it: iPhoneOS27.2.sdk, then 27.3) keeps that SDK's path in its
+    # flags, which meson configure does not change, and every file would miss its headers: it is made again.
+    if (OUT / 'build.ninja').exists() and sdk not in (OUT / 'build.ninja').read_text():
+        shutil.rmtree(OUT)
     # Release with NDEBUG for the tablet: Mesa's default debugoptimized keeps assertions and NIR validation after
     # every pass, which the tablet's pipeline makings paid for (int-143: 58 pipeline states took 68 s). The host
     # build keeps them for the simulation checks.
