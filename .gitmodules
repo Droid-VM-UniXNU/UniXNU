@@ -24,7 +24,7 @@
 	url = https://github.com/UniXNU/AppleKeyStoreState.git
 [submodule "drivers/AdrenoMetal"]
 	path = drivers/AdrenoMetal
-	url = https://github.com/Droid-VM-UniXNU/NativeMetal.git
+	url = https://github.com/Droid-VM-UniXNU/AdrenoMetal.git
 [submodule "drivers/GopFramebuffer"]
 	path = drivers/GopFramebuffer
 	url = https://github.com/Droid-VM-UniXNU/NativeMobileDisplay.git
